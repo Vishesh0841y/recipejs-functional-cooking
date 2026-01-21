@@ -214,3 +214,90 @@ header h1 {
         flex-direction: column;
     }
 }
+
+body {
+}
+
+
+.toggle-btn {
+flex: 1;
+background: #f1f3f6;
+}
+
+
+/* INGREDIENTS */
+.ingredients-container {
+display: none;
+margin-top: 15px;
+background: #f8f9fa;
+padding: 15px;
+border-radius: 8px;
+}
+
+
+.ingredients-container.visible {
+display: block;
+}
+
+
+.ingredients-container li::before {
+content: "✓ ";
+color: #667eea;
+}
+
+
+/* STEPS */
+.steps-container {
+display: none;
+margin-top: 15px;
+background: #eef6ff;
+padding: 15px;
+border-radius: 8px;
+}
+
+
+.steps-container.visible {
+display: block;
+}
+
+
+.steps-list {
+list-style: none;
+counter-reset: step;
+}
+
+
+.steps-list > li {
+counter-increment: step;
+margin: 8px 0;
+padding-left: 30px;
+position: relative;
+}
+
+
+.steps-list > li::before {
+content: counter(step);
+position: absolute;
+left: 0;
+background: #667eea;
+color: white;
+width: 22px;
+height: 22px;
+border-radius: 50%;
+text-align: center;
+font-size: 13px;
+}
+
+
+.substeps-list {
+list-style: none;
+margin-top: 6px;
+padding-left: 20px;
+border-left: 2px solid #667eea;
+}
+
+
+.substeps-list li::before {
+content: "→ ";
+color: #667eea;
+}

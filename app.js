@@ -270,3 +270,89 @@ const setupEventListeners = () => {
 
 setupEventListeners();
 updateDisplay();
+
+const RecipeApp = (() => {
+
+
+/* =====================
+DISPLAY
+====================== */
+const updateDisplay = () => {
+let data = [...recipes];
+
+
+if (currentFilter !== 'all') {
+data = data.filter(r => r.difficulty === currentFilter);
+}
+
+
+if (currentSort === 'name') {
+data.sort((a, b) => a.title.localeCompare(b.title));
+}
+
+
+if (currentSort === 'time') {
+data.sort((a, b) => a.time - b.time);
+}
+
+
+recipeContainer.innerHTML = data.map(createRecipeCard).join('');
+};
+
+
+/* =====================
+EVENTS
+====================== */
+const handleToggleClick = (e) => {
+if (!e.target.classList.contains('toggle-btn')) return;
+
+
+const id = e.target.dataset.id;
+const type = e.target.dataset.toggle;
+
+
+const box = document.querySelector(`.${type}-container[data-id="${id}"]`);
+box.classList.toggle('visible');
+
+
+e.target.textContent = box.classList.contains('visible')
+? (type === 'steps' ? '📋 Hide Steps' : '🥗 Hide Ingredients')
+: (type === 'steps' ? '📋 Show Steps' : '🥗 Show Ingredients');
+};
+
+
+const setupEvents = () => {
+filterButtons.forEach(btn =>
+btn.addEventListener('click', e => {
+currentFilter = e.target.dataset.filter;
+updateDisplay();
+})
+);
+
+
+sortButtons.forEach(btn =>
+btn.addEventListener('click', e => {
+currentSort = e.target.dataset.sort;
+updateDisplay();
+})
+);
+
+
+recipeContainer.addEventListener('click', handleToggleClick);
+};
+
+
+const init = () => {
+setupEvents();
+updateDisplay();
+console.log("RecipeApp ready!");
+};
+
+
+return { init };
+
+
+})();
+
+
+RecipeApp.init();
